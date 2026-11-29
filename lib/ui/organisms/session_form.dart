@@ -124,6 +124,14 @@ class _SessionFormState extends State<SessionForm> {
     }
 
     final initial = widget.initial;
+    final newRoom = _room.text.trim();
+    final oldRoom = initial?.room.trim();
+
+    final bool roomChanged =
+        initial != null &&
+        oldRoom != null &&
+        oldRoom.isNotEmpty &&
+        oldRoom.toLowerCase() != newRoom.toLowerCase();
 
     widget.onSubmit(
       ClassSession(
@@ -133,9 +141,17 @@ class _SessionFormState extends State<SessionForm> {
         dayOfWeek: _day,
         startMinutes: _start,
         endMinutes: _end,
-        room: _room.text.trim(),
-        previousRoom: initial?.previousRoom,
-        roomChangedAtMillis: initial?.roomChangedAtMillis,
+        room: newRoom,
+
+        // Record the old room only when the room actually changes.
+        previousRoom: roomChanged
+            ? initial.room.trim()
+            : initial?.previousRoom,
+
+        // Record the time of the new room change.
+        roomChangedAtMillis: roomChanged
+            ? DateTime.now().millisecondsSinceEpoch
+            : initial?.roomChangedAtMillis,
       ),
     );
   }
