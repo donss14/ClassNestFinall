@@ -9,6 +9,12 @@ class AppTheme {
   static const Color lightGray = Color(0xFFD3D3D3);
   static const Color white = Color(0xFFFFFFFF);
 
+  // NEW: room status colors (used by RoomBadge)
+  static const Color statusInUse = Color(0xFFD32F2F); // red
+  static const Color statusFree = Color(0xFF2E7D32); // green
+  static const Color statusChanged = Color(0xFFF57C00); // orange
+  static const Color statusNext = Color(0xFF1976D2); // blue
+
   static const String _fontFamily = 'DejaVuSans';
 
   static ThemeData light() {
@@ -30,6 +36,8 @@ class AppTheme {
       onPrimaryContainer: charcoal,
       secondaryContainer: lightGray,
       onSecondaryContainer: charcoal,
+      tertiaryContainer: lightGray, // NEW
+      onTertiaryContainer: charcoal, // NEW
     );
     return _build(scheme, scaffold: white);
   }
@@ -52,6 +60,8 @@ class AppTheme {
       onPrimaryContainer: white,
       secondaryContainer: slateGray,
       onSecondaryContainer: white,
+      tertiaryContainer: slateGray, // NEW
+      onTertiaryContainer: white, // NEW
     );
     return _build(scheme, scaffold: charcoal);
   }
@@ -97,6 +107,12 @@ class AppTheme {
         border: OutlineInputBorder(
           borderRadius: BorderRadius.circular(12),
         ),
+      ),
+      // NEW: selected day chip = primary color, readable label
+      chipTheme: ChipThemeData(
+        selectedColor: scheme.primary,
+        checkmarkColor: scheme.onPrimary,
+        side: BorderSide(color: scheme.outlineVariant),
       ),
       navigationBarTheme: NavigationBarThemeData(
         backgroundColor: scheme.surface,
